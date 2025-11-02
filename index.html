@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InterGrav — Minimalist Physics Sandbox</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar hidden">
+    <div class="brand">InterGrav</div>
+    <div class="controls">
+      <button id="btn-add" class="btn-primary">Add</button>
+      <button id="btn-rain">Rain</button>
+      <button id="btn-pause">Pause</button>
+      <button id="btn-clear">Clear</button>
+      <button id="btn-reset-map">Reset Map</button>
+      <div class="time-speed">
+        <label for="time-speed" class="time-label">Time</label>
+        <input id="time-speed" type="range" min="0.1" max="5" step="0.1" />
+        <span id="time-speed-value">1.0×</span>
+      </div>
+    </div>
+  </header>
+
+  <canvas id="scene" aria-label="Gravity sandbox canvas" role="img"></canvas>
+
+  <div id="hud" aria-live="polite" class="hud hidden"></div>
+  <div class="zoom-controls hidden" aria-label="Zoom controls">
+    <button id="btn-zoom-out" title="Zoom out">−</button>
+    <button id="btn-zoom-in" title="Zoom in">+</button>
+  </div>
+
+  <!-- Main Menu Overlay -->
+  <div id="menu" class="menu-overlay">
+    <div class="menu-inner menu-grid">
+      <div class="menu-col">
+        <h1 class="menu-title">INTERGRAV</h1>
+        <div class="menu-splash">Winter Update 2025</div>
+        <p class="menu-subtitle">Minimalist Physics Sandbox</p>
+        <p class="menu-blurb">Spawn, collide, and orbit. Tweak physics. Watch emergent patterns.</p>
+      </div>
+      <div class="menu-col">
+        <button id="btn-enter" class="btn-primary menu-enter pastel-red-border">Play Sandbox</button>
+        <button id="btn-enter-preset" class="menu-secondary menu-action pastel-green-border">Start From Preset</button>
+        <button id="btn-help" class="menu-secondary menu-action pastel-red-border">How to Play</button>
+        <button id="btn-saves" class="menu-secondary menu-action pastel-green-border">Saved Presets</button>
+        <button id="btn-workshop" class="menu-secondary menu-action pastel-red-border">Workshop</button>
+        <div class="menu-footer">
+          <span class="hint">Space</span><span class="kbd">Pause</span>
+          <span class="hint">A</span><span class="kbd">Add</span>
+          <span class="hint">C</span><span class="kbd">Clear</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Black Loading Screen -->
+  <div id="loading" class="loading-screen hidden" aria-hidden="true">
+    <div class="loading-inner">
+      <div class="loading-title">INTERPLANETARY</div>
+      <div class="loading-tip" id="loading-tip"></div>
+      <div class="loading-bar">
+        <div class="loading-fill" style="width:0%"></div>
+      </div>
+      <div class="loading-perc" id="loading-perc">0%</div>
+    </div>
+  </div>
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2 id="modal-title">Modal</h2>
+        <button id="modal-close" title="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <!-- Warning Overlay -->
+  <div id="warning" class="warning-overlay">
+    <div class="warning-inner">
+      <div class="warning-title">(WARNING)</div>
+      <p class="warning-text">hey, just a heads-up! this game wasn't made with perfect optimization in mind. it might lag on weaker devices,  we recommend at least an i7 intel core or above. it's technically mobile-friendly, but phones won't give you the best experience.</p>
+      <button id="btn-warning-accept" class="btn-primary warning-accept">I Understand</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "lil-gui": "https://esm.sh/lil-gui@0.19.2",
+      "@websim/websim-socket": "https://esm.websim.com/@websim/websim-socket"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

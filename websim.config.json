@@ -1,0 +1,14 @@
+{
+  "database": {
+    "overlays": [],
+    "schema": {
+      "preset": {
+        "id": { "type": "text", "description": "Primary key (auto)" },
+        "title": { "type": "text", "description": "Preset title" },
+        "params": { "type": "jsonb", "description": "InterGrav settings object" }
+      }
+    },
+    "instructions": "Workshop presets: table public.preset(title text, params jsonb). Join public.user to show @username."
+  }
+}
+
